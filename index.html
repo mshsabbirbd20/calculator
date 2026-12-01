@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Realistic JS Calculator + Expression-Tree</title>
+  <style>
+    :root{--bg-light:#f0f4f8;--bg-dark:#1e1e2f;--panel-light:rgba(255,255,255,0.85);--panel-dark:rgba(30,30,45,0.85);--key-bg:#e0e7ef;--key-bg-dark:#2b2b3a;--op-bg:#ffdd57;--op-bg-dark:#ffb300;--eq-bg:#4caf50;--eq-bg-dark:#388e3c;--clear-bg:#f44336;--clear-bg-dark:#d32f2f;--text-light:#212121;--text-dark:#e0e0e0;}
+    body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg-light);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:2rem;transition:background .4s;}
+    body.dark{background:var(--bg-dark);} .calc-wrapper{max-width:380px;width:100%;} .calc{background:var(--panel-light);backdrop-filter:blur(12px);border-radius:12px;padding:1.2rem;box-shadow:0 8px 24px rgba(0,0,0,.15);position:relative;transition:background .4s;} body.dark .calc{background:var(--panel-dark);} #display{width:100%;height:2.5rem;font-size:1.6rem;text-align:right;margin-bottom:.5rem;padding:.3rem .5rem;border:none;border-radius:6px;background:#fff;} body.dark #display{background:#333;color:#e0e0e0;} .buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;} button{font-size:1.2rem;padding:.8rem;border:none;border-radius:6px;cursor:pointer;background:var(--key-bg);color:var(--text-light);transition:background .2s;} button:hover{background:#cbd5e1;} button[data-op]{background:var(--op-bg);} button[data-op]:hover{background:#ffc107;} #equals{background:var(--eq-bg);color:#fff;grid-column:span 2;} #equals:hover{background:#43a047;} #clear{background:var(--clear-bg);color:#fff;} #clear:hover{background:#e53935;} .theme-toggle{position:absolute;top:8px;right:8px;background:none;border:none;font-size:1.2rem;cursor:pointer;} #tree{margin-top:1rem;border:1px solid #ddd;border-radius:4px;padding:.5rem;min-height:150px;background:#fff;} body.dark #tree{background:#2b2b3a;border-color:#555;}
+  </style>
+</head>
+<body>
+  <div class="calc-wrapper">
+    <div class="calc">
+      <input id="display" type="text" readonly placeholder="0">
+      <div class="buttons">
+        <button data-val="7">7</button><button data-val="8">8</button><button data-val="9">9</button><button data-op="/">÷</button>
+        <button data-val="4">4</button><button data-val="5">5</button><button data-val="6">6</button><button data-op="*">×</button>
+        <button data-val="1">1</button><button data-val="2">2</button><button data-val="3">3</button><button data-op="-">−</button>
+        <button data-val="0">0</button><button data-val=".">.</button><button id="clear">C</button><button data-op="+">+</button>
+        <button id="equals" class="span-two">=</button>
+      </div>
+      <button id="theme-toggle" class="theme-toggle">🌙</button>
+    </div>
+    <h3>Expression Tree</h3>
+    <div id="tree"></div>
+  </div>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
